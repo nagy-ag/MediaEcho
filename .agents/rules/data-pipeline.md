@@ -1,8 +1,11 @@
 ---
 trigger: model_decision
-description: This is the step-by-step lifecycle of a news event in the system, use it when you need more understanding of the whole news/data workflow/pipeline..
+description: Use when implementing ingestion, AI structuring, clustering, or analytics. Enforces the full data pipeline: GDELT discovery, scraping, embeddings, Gemini structuring, Convex storage, clustering (HDBSCAN/UMAP), and strict source provenance.
 ---
 
+---
+name: data-pipeline
+description: Use when implementing ingestion, AI structuring, clustering, or analytics. Enforces the full data pipeline: GDELT discovery, scraping, embeddings, Gemini structuring, Convex storage, clustering (HDBSCAN/UMAP), and strict source provenance.
 ---
 
 ### The Full Data Workflow (Pipeline)

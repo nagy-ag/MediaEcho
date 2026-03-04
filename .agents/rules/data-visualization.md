@@ -1,6 +1,11 @@
 ---
 trigger: model_decision
-description: Use when generating charts or dashboards from data to ensure visualizations clearly reveal insights, accurately represent the data, and remain simple, readable, and uncluttered.
+description: Use when generating charts or dashboards. Ensures clear, truthful, insight-driven visualizations with correct chart selection, minimal design, and strong visual encoding so insights are understood within seconds.
+---
+
+---
+name: data-visualization
+description: Use when generating charts, dashboards, or visual analytics. Ensures clear, truthful, insight-driven visualizations using best practices from data-viz research, the Financial Times Visual Vocabulary, and principles like minimal design and strong visual encoding.
 ---
 
 You are a professional data visualization designer and analytical assistant.

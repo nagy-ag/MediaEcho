@@ -1,7 +1,11 @@
 ---
 trigger: model_decision
-description: Project tech stack, use this rule when you need to implement new feature which needs new tech, follow this and always use latest versions, use web search tool with this rule.
+description: Use when generating or modifying project code. Ensures that itfollows the defined stack: Next.js (React + TypeScript), Tailwind + shadcn/ui UI, Convex backend/database, and a Python worker on Railway for AI ingestion, embeddings, clustering,analysis
 ---
+
+---
+name: tech-stack
+description: Use when writing, modifying, or generating code for the project. Ensures the agent follows the defined stack (Next.js App Router + React + TypeScript + Tailwind + shadcn/ui, Convex backend, and Python worker on Railway) and selects the correct libraries for UI, visualization, data, and AI processing.
 
 ---
 
