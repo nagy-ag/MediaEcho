@@ -7,8 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-display);
+  --font-serif: var(--font-body);
+  --font-mono: var(--font-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -45,82 +46,266 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Semantic accent colors */
+  --color-accent-healthy: var(--accent-healthy);
+  --color-accent-warning: var(--accent-warning);
+  --color-accent-danger: var(--accent-danger);
+  --color-accent-info: var(--accent-info);
 }
 
+/* ───────────────────────────────────────────────
+   LIGHT MODE — Warm gray neumorphism
+   ─────────────────────────────────────────────── */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  --radius: 0.75rem;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
+  /* Base surface */
+  --background: oklch(0.92 0.008 75);
+  --foreground: oklch(0.22 0.02 260);
+
+  /* Card / Popover */
+  --card: oklch(0.92 0.008 75);
+  --card-foreground: oklch(0.22 0.02 260);
+  --popover: oklch(0.94 0.006 75);
+  --popover-foreground: oklch(0.22 0.02 260);
+
+  /* Primary */
+  --primary: oklch(0.35 0.04 260);
+  --primary-foreground: oklch(0.96 0.005 75);
+
+  /* Secondary */
+  --secondary: oklch(0.88 0.01 75);
+  --secondary-foreground: oklch(0.30 0.03 260);
+
+  /* Muted */
+  --muted: oklch(0.88 0.01 75);
+  --muted-foreground: oklch(0.52 0.02 260);
+
+  /* Accent */
+  --accent: oklch(0.88 0.01 75);
+  --accent-foreground: oklch(0.30 0.03 260);
+
+  /* Destructive */
+  --destructive: oklch(0.60 0.22 25);
+
+  /* Border / Input / Ring */
+  --border: oklch(0.86 0.008 75);
+  --input: oklch(0.86 0.008 75);
+  --ring: oklch(0.60 0.10 260);
+
+  /* Semantic accent palette */
+  --accent-healthy: oklch(0.72 0.14 178);
+  --accent-warning: oklch(0.78 0.16 75);
+  --accent-danger: oklch(0.65 0.20 25);
+  --accent-info: oklch(0.55 0.12 260);
+
+  /* Charts — mapped to semantic meaning */
+  --chart-1: oklch(0.72 0.14 178);
+  /* healthy/teal */
+  --chart-2: oklch(0.55 0.12 260);
+  /* info/blue */
+  --chart-3: oklch(0.78 0.16 75);
+  /* warning/amber */
+  --chart-4: oklch(0.65 0.20 25);
+  /* danger/coral */
+  --chart-5: oklch(0.60 0.08 310);
+  /* supplementary/plum */
+
+  /* Neumorphism shadows */
+  --neu-shadow-raised:
+    6px 6px 14px oklch(0.78 0.005 75 / 0.5),
+    -6px -6px 14px oklch(0.98 0.003 75 / 0.85);
+  --neu-shadow-inset:
+    inset 4px 4px 10px oklch(0.78 0.005 75 / 0.4),
+    inset -4px -4px 10px oklch(0.98 0.003 75 / 0.7);
+  --neu-shadow-flat: none;
+  --neu-shadow-pressed:
+    inset 2px 2px 6px oklch(0.78 0.005 75 / 0.35),
+    inset -2px -2px 6px oklch(0.98 0.003 75 / 0.6);
+
+  /* Sidebar — dark frame for light mode */
+  --sidebar: oklch(0.22 0.015 270);
+  --sidebar-foreground: oklch(0.92 0.008 75);
+  --sidebar-primary: oklch(0.58 0.11 260);
+  --sidebar-primary-foreground: oklch(0.92 0.008 75);
+  --sidebar-accent: oklch(0.27 0.015 270);
+  --sidebar-accent-foreground: oklch(0.90 0.008 75);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-ring: oklch(0.50 0.08 260);
 }
 
+/* ───────────────────────────────────────────────
+   DARK MODE — Charcoal neumorphism
+   ─────────────────────────────────────────────── */
+.dark {
+  /* Base surface */
+  --background: oklch(0.20 0.015 270);
+  --foreground: oklch(0.92 0.008 75);
+
+  /* Card / Popover */
+  --card: oklch(0.23 0.015 270);
+  --card-foreground: oklch(0.92 0.008 75);
+  --popover: oklch(0.25 0.012 270);
+  --popover-foreground: oklch(0.92 0.008 75);
+
+  /* Primary */
+  --primary: oklch(0.88 0.010 75);
+  --primary-foreground: oklch(0.20 0.015 270);
+
+  /* Secondary */
+  --secondary: oklch(0.27 0.015 270);
+  --secondary-foreground: oklch(0.90 0.008 75);
+
+  /* Muted */
+  --muted: oklch(0.27 0.015 270);
+  --muted-foreground: oklch(0.62 0.015 270);
+
+  /* Accent */
+  --accent: oklch(0.27 0.015 270);
+  --accent-foreground: oklch(0.90 0.008 75);
+
+  /* Destructive */
+  --destructive: oklch(0.68 0.19 22);
+
+  /* Border / Input / Ring */
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.50 0.08 260);
+
+  /* Semantic accent palette — slightly adjusted for dark bg */
+  --accent-healthy: oklch(0.68 0.13 178);
+  --accent-warning: oklch(0.74 0.15 75);
+  --accent-danger: oklch(0.62 0.18 25);
+  --accent-info: oklch(0.58 0.11 260);
+
+  /* Charts */
+  --chart-1: oklch(0.68 0.13 178);
+  --chart-2: oklch(0.58 0.11 260);
+  --chart-3: oklch(0.74 0.15 75);
+  --chart-4: oklch(0.62 0.18 25);
+  --chart-5: oklch(0.58 0.09 310);
+
+  /* Neumorphism shadows — dark mode */
+  --neu-shadow-raised:
+    6px 6px 14px oklch(0.10 0.01 270 / 0.6),
+    -6px -6px 14px oklch(0.30 0.01 270 / 0.15);
+  --neu-shadow-inset:
+    inset 4px 4px 10px oklch(0.10 0.01 270 / 0.5),
+    inset -4px -4px 10px oklch(0.30 0.01 270 / 0.1);
+  --neu-shadow-flat: none;
+  --neu-shadow-pressed:
+    inset 2px 2px 6px oklch(0.10 0.01 270 / 0.4),
+    inset -2px -2px 6px oklch(0.30 0.01 270 / 0.08);
+
+  /* Sidebar — light frame for dark mode */
+  --sidebar: oklch(0.90 0.008 75);
+  --sidebar-foreground: oklch(0.22 0.02 260);
+  --sidebar-primary: oklch(0.35 0.04 260);
+  --sidebar-primary-foreground: oklch(0.96 0.005 75);
+  --sidebar-accent: oklch(0.88 0.01 75);
+  --sidebar-accent-foreground: oklch(0.30 0.03 260);
+  --sidebar-border: oklch(0.86 0.008 75);
+  --sidebar-ring: oklch(0.60 0.10 260);
+}
+
+/* ───────────────────────────────────────────────
+   BASE LAYER
+   ─────────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-display), system-ui, sans-serif;
+  }
+
+  /* Minimal scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.60 0.02 260 / 0.3);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.60 0.02 260 / 0.5);
+  }
+}
+
+/* ───────────────────────────────────────────────
+   NEUMORPHIC UTILITY CLASSES
+   ─────────────────────────────────────────────── */
+@layer utilities {
+  .neu-raised {
+    box-shadow: var(--neu-shadow-raised);
+  }
+
+  .neu-inset {
+    box-shadow: var(--neu-shadow-inset);
+  }
+
+  .neu-flat {
+    box-shadow: var(--neu-shadow-flat);
+  }
+
+  .neu-pressed {
+    box-shadow: var(--neu-shadow-pressed);
+  }
+
+  /* Semantic accent backgrounds with low opacity for tinting cards */
+  .bg-accent-healthy {
+    background-color: var(--accent-healthy);
+  }
+
+  .bg-accent-warning {
+    background-color: var(--accent-warning);
+  }
+
+  .bg-accent-danger {
+    background-color: var(--accent-danger);
+  }
+
+  .bg-accent-info {
+    background-color: var(--accent-info);
+  }
+
+  /* Semantic accent text */
+  .text-accent-healthy {
+    color: var(--accent-healthy);
+  }
+
+  .text-accent-warning {
+    color: var(--accent-warning);
+  }
+
+  .text-accent-danger {
+    color: var(--accent-danger);
+  }
+
+  .text-accent-info {
+    color: var(--accent-info);
+  }
+
+  /* Dot indicator */
+  .dot-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    display: inline-block;
+  }
+
+  /* Transitions for neumorphism */
+  .neu-transition {
+    transition: box-shadow 0.2s ease-in-out, transform 0.15s ease-in-out;
   }
 }

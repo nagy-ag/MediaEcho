@@ -36,5 +36,5 @@ description: Use when writing, modifying, or generating code for the project. En
 *   **Rate Limiting:** Custom Python `asyncio` semaphore to respect Gemini Free Tier limits (to be safe 5 RPM).
 *   **Ingestion:** `requests` (GDELT) + `trafilatura` (Scraping).
 *   **Math:** `sentence-transformers` (Embeddings), `umap-learn` (3D Reduction), `hdbscan` (Clustering).
-
+*   **Environment** All api keys are availabe and complete in .env.local as in .env.example file.
 ---
